@@ -21,6 +21,7 @@ ttf-meslo-nerd
 alacritty
 zen-browser-bin
 nautilus
+proton-pass
 
 # Shell
 fish

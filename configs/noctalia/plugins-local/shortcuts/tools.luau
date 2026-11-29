@@ -2,13 +2,13 @@
 -- Tools panel: one card per tool (Gamer Mode, LocalSend, Tailscale, Downloads, Proton Pass).
 
 -- panel = a Noctalia panel id; home = a Home (control center) tab to open instead;
--- launcher = a launcher prefix to open the launcher with (Proton Pass is a launcher provider, not a panel).
+-- app = a desktop entry id to launch (Proton Pass desktop app).
 local TOOLS = {
     { label = "Gamer Mode", note = "Performance, profiles, cleanup", glyph = "device-gamepad-2", panel = "nomadcxx/gamer-mode:main" },
     { label = "LocalSend", note = "Send files to nearby devices", glyph = "send", panel = "0rgl/localsend-plus:panel" },
     { label = "Tailscale", note = "Tailnet, peers, exit nodes", glyph = "network", panel = "davemhammer/tailscale:manager" },
     { label = "Downloads", note = "Video and audio from a link", glyph = "download", panel = "omerfuyar/media-downloader:panel" },
-    { label = "Proton Pass", note = "Copy passwords and 2FA codes", glyph = "lock", launcher = "/pass" },
+    { label = "Proton Pass", note = "Copy passwords and 2FA codes", glyph = "lock", app = "proton-pass" },
 }
 
 local function card(tool)
@@ -19,8 +19,9 @@ local function card(tool)
         radius = 12,
         fill = "surface_container",
         onClick = function()
-            if tool.launcher then
-                noctalia.runAsync({ "noctalia", "msg", "panel-open", "launcher", tool.launcher })
+            if tool.app then
+                noctalia.runAsync({ "gtk-launch", tool.app })
+                panel.close()
             elseif tool.home then
                 noctalia.runAsync({ "noctalia", "msg", "panel-toggle", "control-center", tool.home })
             else
