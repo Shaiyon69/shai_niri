@@ -28,7 +28,7 @@ keyboard_focus = "on_demand"
 id = "tools"
 entry = "tools-tile.luau"
 
-# Small list of tool panels (LocalSend, Tailscale, Downloads), opened from the Tools tile.
+# Small list of tool panels (LocalSend, Tailscale, Downloads, Proton Pass), opened from the Tools tile.
 [[panel]]
 id = "toolbox"
 entry = "tools.luau"
