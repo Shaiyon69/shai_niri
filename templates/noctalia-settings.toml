@@ -30,6 +30,5 @@ enabled = [
     "omerfuyar/media-downloader",
     "yocraft/qrcode",
     "vn1k/icons",
-    "lucasoe/proton-pass",
     "andrewdems/printers"
 ]
